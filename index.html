@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Entrega de Ejercicios</title>
+
+<style>
+
+body{
+    background:#000050;
+    color:white;
+    font-family:Verdana, sans-serif;
+    margin:30px;
+}
+
+h1{
+    text-align:center;
+    color:#C04384;
+}
+
+h3{
+    color:#971271;
+}
+
+.codigo{
+    background:#490852;
+    border-left:6px solid #C04384;
+    padding:15px;
+    margin-bottom:20px;
+    white-space:pre-wrap;
+    font-family:Consolas;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(192,67,132,0.3);
+}
+
+.imagenes{
+    margin-bottom:30px;
+}
+
+.imagen-box{
+    display:inline-block;
+    text-align:center;
+    margin-right:20px;
+}
+
+.imagen-box img{
+    width:160px;
+    border-radius:8px;
+    cursor:pointer;
+    border:3px solid #971271;
+    transition:0.3s;
+}
+
+.imagen-box img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #C04384;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,80,0.95);
+}
+
+.modal img{
+    display:block;
+    margin:auto;
+    margin-top:30px;
+    max-width:90%;
+    max-height:90%;
+    border:4px solid #C04384;
+    border-radius:10px;
+}
+
+.cerrar{
+    position:absolute;
+    right:30px;
+    top:10px;
+    font-size:40px;
+    color:#971271;
+    cursor:pointer;
+}
+
+.cerrar:hover{
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Entrega de trabajo de Ejercicios de Programación</h1>
+<h3>nonbre::Williams Santiago Tellez Sevilla</h3>
+
+<div class="imagenes">
+
+<div class="imagen-box">
+<img src="WhatsApp Image 2026-05-31 at 5.03.08 PM.jpeg" onclick="abrirImagen(this.src)">
+<p>Imagen 1</p>
+</div>
+
+<div class="imagen-box">
+<img src="WhatsApp Image 2026-05-31 at 5.12.21 PM.jpeg" onclick="abrirImagen(this.src)">
+<p>Imagen 2</p>
+</div>
+
+
+</div>
+
+<h3>Ejercicio 1</h3>
+<div class="codigo">
+configuracion=("192.168.10.5",8080,True)
+
+print("El puerto configurado es:", configuracion[1])
+</div>
+
+<h3>Ejercicio 2</h3>
+<div class="codigo">
+meses_trimestre=("Enero","Febrero","Marzo")
+
+print("Mes final del trimestre:", meses_trimestre[-1])
+</div>
+
+<h3>Ejercicio 3</h3>
+<div class="codigo">
+datos_usuario=("id_402","Diriamba","Profesor")
+
+codigo,lugar,cargo=datos_usuario
+
+print("Codigo:",codigo)
+print("Lugar:",lugar)
+print("Cargo:",cargo)
+</div>
+
+<h3>Ejercicio 4</h3>
+<div class="codigo">
+registros=(22,25,22,26,22,23,24)
+
+print("22 aparece",registros.count(22),"veces")
+</div>
+
+<h3>Ejercicio 5</h3>
+<div class="codigo">
+colores=("Rojo","Verde")
+
+aux=list(colores)
+
+aux[0]="Azul"
+
+colores=tuple(aux)
+
+print("Nuevos colores:",colores)
+</div>
+
+<h3>Ejercicio 6</h3>
+<div class="codigo">
+codigos=["A1","B2","A1","C3","B2"]
+
+unicos=set(codigos)
+
+print("Codigos sin repetir:",unicos)
+</div>
+
+<h3>Ejercicio 7</h3>
+<div class="codigo">
+laboratorio=set()
+
+laboratorio.add("Carlos")
+laboratorio.add("Ana")
+
+laboratorio.discard("Pedro")
+
+print(laboratorio)
+</div>
+
+<h3>Ejercicio 8</h3>
+<div class="codigo">
+parcial={"Luis","Maria","Juan"}
+proyecto={"Maria","Pedro","Juan"}
+
+print("Aprobaron ambos:",parcial.intersection(proyecto))
+</div>
+
+<h3>Ejercicio 9</h3>
+<div class="codigo">
+grupo_a={"Python","Java"}
+grupo_b={"Python","C++"}
+
+print("Lenguajes:",grupo_a.union(grupo_b))
+</div>
+
+<h3>Ejercicio 10</h3>
+<div class="codigo">
+matriculados={"Ana","Hugo","Lucas","Sara"}
+asistentes={"Ana","Lucas"}
+
+print("Ausentes:",matriculados.difference(asistentes))
+</div>
+
+<div id="modalImagen" class="modal">
+<span class="cerrar" onclick="cerrarImagen()">&times;</span>
+<img id="imagenGrande">
+</div>
+
+<script>
+
+function abrirImagen(src){
+document.getElementById("modalImagen").style.display="block";
+document.getElementById("imagenGrande").src=src;
+}
+
+function cerrarImagen(){
+document.getElementById("modalImagen").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
